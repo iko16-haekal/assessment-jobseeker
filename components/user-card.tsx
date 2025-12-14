@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/pure-ui/card"
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/card"
 import type { User as UserType } from "@/types"
 import Link from "next/link"
 

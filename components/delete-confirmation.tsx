@@ -1,6 +1,6 @@
 "use client"
 
-import { Modal } from "@/components/pure-ui/modal"
+import { Modal } from "@/components/modal"
 
 interface DeleteConfirmationProps {
   open: boolean

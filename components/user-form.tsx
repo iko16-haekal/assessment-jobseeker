@@ -2,8 +2,8 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { Modal } from "@/components/pure-ui/modal"
-import { Alert } from "@/components/pure-ui/alert"
+import { Modal } from "@/components/modal"
+import { Alert } from "@/components/alert"
 import { userValidationSchema } from "@/lib/validation"
 import type { User, UserFormData } from "@/types"
 
@@ -15,7 +15,13 @@ interface UserFormProps {
   mode: "create" | "edit"
 }
 
-export function UserForm({ open, onClose, onSubmit, user, mode }: UserFormProps) {
+export function UserForm({
+  open,
+  onClose,
+  onSubmit,
+  user,
+  mode,
+}: UserFormProps) {
   const [formData, setFormData] = useState<UserFormData>({
     name: "",
     username: "",
@@ -133,7 +139,9 @@ export function UserForm({ open, onClose, onSubmit, user, mode }: UserFormProps)
               errors.username ? "border-red-500" : ""
             }`}
           />
-          {errors.username && <p className="text-sm text-red-600">{errors.username}</p>}
+          {errors.username && (
+            <p className="text-sm text-red-600">{errors.username}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -151,7 +159,9 @@ export function UserForm({ open, onClose, onSubmit, user, mode }: UserFormProps)
               errors.email ? "border-red-500" : ""
             }`}
           />
-          {errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
+          {errors.email && (
+            <p className="text-sm text-red-600">{errors.email}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -168,7 +178,9 @@ export function UserForm({ open, onClose, onSubmit, user, mode }: UserFormProps)
               errors.phone ? "border-red-500" : ""
             }`}
           />
-          {errors.phone && <p className="text-sm text-red-600">{errors.phone}</p>}
+          {errors.phone && (
+            <p className="text-sm text-red-600">{errors.phone}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -185,7 +197,9 @@ export function UserForm({ open, onClose, onSubmit, user, mode }: UserFormProps)
               errors.website ? "border-red-500" : ""
             }`}
           />
-          {errors.website && <p className="text-sm text-red-600">{errors.website}</p>}
+          {errors.website && (
+            <p className="text-sm text-red-600">{errors.website}</p>
+          )}
         </div>
 
         <div className="flex justify-end gap-2 pt-4">
@@ -201,7 +215,11 @@ export function UserForm({ open, onClose, onSubmit, user, mode }: UserFormProps)
             disabled={isSubmitting}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            {isSubmitting ? "Saving..." : mode === "create" ? "Create" : "Update"}
+            {isSubmitting
+              ? "Saving..."
+              : mode === "create"
+              ? "Create"
+              : "Update"}
           </button>
         </div>
       </form>

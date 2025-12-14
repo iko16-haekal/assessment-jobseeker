@@ -4,17 +4,22 @@ import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { useUserStore } from "@/store/useUserStore"
 import { usePostStore } from "@/store/usePostStore"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/pure-ui/card"
-import { Alert } from "@/components/pure-ui/alert"
-import { Skeleton } from "@/components/pure-ui/skeleton"
-import { Select } from "@/components/pure-ui/select"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/card"
+import { Alert } from "@/components/alert"
+import { Skeleton } from "@/components/skeleton"
+import { Select } from "@/components/select"
 import Link from "next/link"
 
 export default function PostsPage() {
   const searchParams = useSearchParams()
   const userIdParam = searchParams.get("userId")
 
-  const { users, loading: usersLoading, error: usersError, fetchUsers } = useUserStore()
+  const {
+    users,
+    loading: usersLoading,
+    error: usersError,
+    fetchUsers,
+  } = useUserStore()
   const {
     posts,
     selectedUserId,
@@ -62,7 +67,10 @@ export default function PostsPage() {
             <h1 className="text-3xl font-bold tracking-tight">Posts</h1>
             <p className="text-gray-600 mt-1">View posts by selecting a user</p>
           </div>
-          <Link href="/" className="px-4 py-2 border rounded-lg hover:bg-white transition-colors font-medium">
+          <Link
+            href="/"
+            className="px-4 py-2 border rounded-lg hover:bg-white transition-colors font-medium"
+          >
             Back to Users
           </Link>
         </div>
@@ -118,14 +126,18 @@ export default function PostsPage() {
         {!selectedUserId && !postsLoading && (
           <div className="text-center py-12">
             <h3 className="text-lg font-semibold mb-2">No user selected</h3>
-            <p className="text-gray-600">Please select a user from the dropdown above to view their posts</p>
+            <p className="text-gray-600">
+              Please select a user from the dropdown above to view their posts
+            </p>
           </div>
         )}
 
         {selectedUserId && !postsLoading && posts.length === 0 && (
           <div className="text-center py-12">
             <h3 className="text-lg font-semibold mb-2">No posts found</h3>
-            <p className="text-gray-600">This user has not created any posts yet</p>
+            <p className="text-gray-600">
+              This user has not created any posts yet
+            </p>
           </div>
         )}
 

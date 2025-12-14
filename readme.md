@@ -59,25 +59,6 @@ npm run build
 npm start
 \`\`\`
 
-## Project Structure
-
-\`\`\`
-├── app/
-│ ├── layout.tsx
-│ ├── page.tsx (User Management)
-│ └── posts/
-│ └── page.tsx (Posts Page)
-├── components/
-├── store/
-│ ├── useUserStore.ts
-│ └── usePostStore.ts
-├── lib/
-│ ├── axios.ts
-│ └── validation.ts
-└── types/
-└── index.ts
-\`\`\`
-
 ## API Endpoints
 
 - **Users**: https://jsonplaceholder.typicode.com/users

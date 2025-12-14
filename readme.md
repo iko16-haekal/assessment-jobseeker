@@ -1,4 +1,4 @@
-# Next.js CRUD Application
+# assessment jobseeker
 
 technical assessment from jobseeker company
 
